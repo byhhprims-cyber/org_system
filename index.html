@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>org_SURPRISE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+     BROWSER DETECTION BANNER
+     Detects Instagram / Facebook in-app browser and prompts
+     the user to open in Chrome or Safari instead
+     ============================================================ -->
+<div id="browser-warning" style="display:none">
+  <div id="browser-warning-box">
+    <div id="browser-warning-icon">🌐</div>
+    <h2 id="browser-warning-title">Open in your browser</h2>
+    <p id="browser-warning-msg">
+      This page does not work inside Instagram.<br>
+      Please open it in <strong>Chrome</strong> or <strong>Safari</strong> instead.
+    </p>
+    <div id="browser-warning-steps">
+      <div class="bw-step">
+        <span class="bw-num">1</span>
+        <span>Tap the <strong>⋮</strong> or <strong>•••</strong> menu in the top corner</span>
+      </div>
+      <div class="bw-step">
+        <span class="bw-num">2</span>
+        <span>Tap <strong>"Open in browser"</strong> or <strong>"Open in Chrome"</strong></span>
+      </div>
+    </div>
+    <p id="browser-warning-url"></p>
+  </div>
+</div>
+
+<style>
+#browser-warning {
+  position: fixed;
+  inset: 0;
+  background: #050b08;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Raleway', sans-serif;
+}
+#browser-warning-box {
+  background: #0c1e15;
+  border: 1px solid #6d28d9;
+  border-radius: 14px;
+  padding: 2.4rem 2rem;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(168,85,247,.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#browser-warning-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+#browser-warning-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #e8fff2;
+  letter-spacing: .04em;
+}
+#browser-warning-msg {
+  font-size: .95rem;
+  color: #6ee7b7;
+  line-height: 1.7;
+}
+#browser-warning-msg strong { color: #c084fc; }
+#browser-warning-steps {
+  background: rgba(168,85,247,.07);
+  border: 1px solid rgba(109,40,217,.4);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  text-align: left;
+}
+.bw-step {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  font-size: .88rem;
+  color: #6ee7b7;
+  line-height: 1.5;
+}
+.bw-step strong { color: #e8fff2; }
+.bw-num {
+  background: #a855f7;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+#browser-warning-url {
+  font-size: .72rem;
+  color: rgba(110,231,183,.35);
+  letter-spacing: .04em;
+  word-break: break-all;
+}
+</style>
+
+<script>
+/* Run immediately — before anything else loads */
+(function detectBadBrowser() {
+  var ua = navigator.userAgent || '';
+  var isBad =
+    ua.indexOf('Instagram') > -1 ||
+    ua.indexOf('FBAN')      > -1 ||
+    ua.indexOf('FBAV')      > -1 ||
+    ua.indexOf('FB_IAB')    > -1 ||
+    ua.indexOf('musical_ly')> -1 ||
+    ua.indexOf('BytedanceWebview') > -1;
+
+  if (isBad) {
+    var warning = document.getElementById('browser-warning');
+    if (warning) {
+      warning.style.display = 'flex';
+      /* Show the current URL so user can copy it manually if needed */
+      var urlEl = document.getElementById('browser-warning-url');
+      if (urlEl) urlEl.textContent = window.location.href;
+    }
+    /* Hide the app so broken JS doesn't run in the background */
+    var app = document.getElementById('app');
+    if (app) app.style.display = 'none';
+  }
+})();
+</script>
+<!-- ============================================================
+     END BROWSER DETECTION
+     ============================================================ -->
+
+<!-- ============================================================
+     APP SHELL — All pages live here as hidden/shown steps
+     ============================================================ -->
+<div id="app">
+
+  <!-- ===================== PAGE 1 : WELCOME ===================== -->
+  <div class="page active" id="p1" data-page="1">
+    <div class="card center-card">
+      <h1 class="editable" id="p1-heading">HELLOO, JENNYY!!</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p1-body">
+        it's your dayy naa, this is what i was working for the past weeks now and i finally got to finish it hehe. I know this is a little too much considering  we don't have that kind of connection na but i hope you'll like thiss.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(2)">Proceed</button>
+        <button class="btn btn-green"  onclick="showExitModal()">Exit</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 1 ===================== -->
+
+
+  <!-- ===================== PAGE 2 : READING ===================== -->
+  <div class="page" id="p2" data-page="2">
+    <div class="card wide-card reading-card">
+
+      <h2 class="editable section-title" id="p2-heading">HAPPY BIRTHDAYY!!</h2>
+      <div class="divider"></div>
+
+      <!-- SCROLLABLE MESSAGE BOX — admin can type freely, user scrolls to read -->
+      <div class="scroll-message-wrap">
+        <div
+          class="editable narrative-block"
+          id="p2-body"
+          contenteditable="false"
+        >
+          please allow me to call you "lovee" again ahh, i don't like calling you by your name mangud hehe, thankyouu!!<br><br>
+         helloo lovee, happiest birthdayyy poo, hindi na yan sha minor HAHAHA welcome to adulthood!! u might not believe me but i am truly proud of what you've achieve all those yearss, all the sacrifices you did was all worth it haa, you're worth everything judd. adulthood is hard jud baya, but i know na kaya jud na nimoo, just know na i'll always be here supporting you in every choice you'll make okay? i am always one call away lang if u need some shoulder to lean on, you can always count on me. I am really happy na i was once part of your journey and to be honest? i may not say it a lot but i really want to be part your life again, hoping you choose me again. That would be a dream come true talaga HAHAHA anyways, sorry ahh mao rajud ni akoa makaya huhu, i can't give u any flower asa but i'll make sure this effort is more better than any flower i gave u. I hope every body around you will make you feel extra especial today judd, this is ur dayy so please smilee and be as gorgeous as alwayss. I know na it's been a while najud since i saw you and i'm really scared and nervous about seeing you again cus what if maulaw ko? charHAHAHA dili na nako taason because may letter pa sab ako na tag pakilid hehe. Only God knows how much imissu najud huhu. (allow me to say this again ah) happy birthdayy lovee! imissu and iloveyousm! have a wonderful day ahead and please be happy alwayss, i hope adulthood treats you as gentle as it can be. Thankyou for being you and for being the person you'll become, i am always proud of you and like what i said, even if you mess up nine times, I’ll be proud of you ten times. 
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(3)">Proceed</button>
+        <button class="btn btn-green"  onclick="showExitModal()">Exit</button>
+      </div>
+
+    </div>
+  </div>
+  <!-- ===================== END PAGE 2 ===================== -->
+
+
+  <!-- ===================== PAGE 3 : YES TRAP ===================== -->
+  <div class="page" id="p3" data-page="3">
+    <p class="editable trap-question" id="p3-question">
+      opss there's moree, do u want to continue this journey with me??
+    </p>
+    <div class="trap-buttons" id="trap-btn-wrap">
+      <button class="btn btn-purple" id="yes-btn" onclick="trapYes()">Yes</button>
+      <button class="btn btn-green"  id="no-btn"  onclick="trapNo()">No</button>
+    </div>
+    <p class="trap-hint" id="trap-hint"></p>
+  </div>
+  <!-- ===================== END PAGE 3 ===================== -->
+
+
+  <!-- ===================== PAGE 4 : INTERMISSION ===================== -->
+  <div class="page" id="p4" data-page="4">
+    <div class="card center-card">
+      <h1 class="editable" id="p4-heading">prettyy pleasee??:(((</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p4-body">
+        i know we don't have that kind of connection unlike before but can you spare me some of your time please? i would like to invite you to have a date with me if that's okay?
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(5)">Proceed</button>
+        <button class="btn btn-green"  onclick="showExitModal()">Exit</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 4 ===================== -->
+
+
+  <!-- ===================== PAGE 5 : SELECTION GALLERY ===================== -->
+  <div class="page" id="p5" data-page="5">
+    <p class="editable gallery-heading" id="p5-heading">What would you prefer?</p>
+    <div class="gallery-row">
+
+      <div class="opt-card">
+        <div class="img-frame" id="img-frame-0">
+          <img id="opt-img-0" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&q=80" alt="Option 1" />
+        </div>
+        <div class="editable opt-label" id="opt-label-0">have a picnic with me pleasee, we can go somewhere quite like sapa or somewhere, i can buy us some snak lang and don't worry sa transpo and everything, i have it covered na.</div>
+        <button class="btn-select" onclick="selectOption(0)">Choose</button>
+      </div>
+
+      <div class="opt-card">
+        <div class="img-frame" id="img-frame-1">
+          <img id="opt-img-1" src="https://images.unsplash.com/photo-1532767153582-b1a0e5145009?w=400&q=80" alt="Option 2" />
+        </div>
+        <div class="editable opt-label" id="opt-label-1">or for more convenient, we can chill lang sa house, maybe watch a movie and i can cook us something to eat or buy nalang snak sabb.</div>
+        <button class="btn-select" onclick="selectOption(1)">Choose</button>
+      </div>
+
+      <div class="opt-card">
+        <div class="img-frame" id="img-frame-2">
+          <img id="opt-img-2" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=400&q=80" alt="Option 3" />
+        </div>
+        <div class="editable opt-label" id="opt-label-2">
+press here if you want to reject my offer.</div>
+        <button class="btn-select" onclick="selectOption(2)">Choose</button>
+      </div>
+
+    </div>
+  </div>
+  <!-- ===================== END PAGE 5 ===================== -->
+
+
+  <!-- ===================== PAGE 5B : SPECIAL BRANCH ===================== -->
+  <div class="page" id="p5b" data-page="5b">
+    <div class="card center-card">
+      <h1 class="editable" id="p5b-heading">REALLYY?:((</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p5b-body">
+        well that's kinda sad, but i guess that's a rejection. but don't worryy, it's okay lang i know naman na may reason ka sab. I just hope na ma enjoy mo imo adlaw ronn, happy birthday againn!!
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(10)">Yes</button>
+        <button class="btn btn-green"  onclick="goTo(5)">Back</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 5B ===================== -->
+
+
+  <!-- ===================== PAGE 6 : IMAGE CONFIRMATION ===================== -->
+  <div class="page" id="p6" data-page="6">
+    <div class="card center-card">
+      <h2 class="editable section-title" id="p6-heading">YEYYY!</h2>
+      <div class="conf-img-wrap">
+        <img id="conf-img" src="" alt="Selected option" />
+      </div>
+      <div class="editable conf-label" id="conf-opt-label"></div>
+      <p class="editable conf-question" id="p6-question">SUREE NAA?</p>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(7)">Yes</button>
+        <button class="btn btn-green"  onclick="goTo(5)">Back</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 6 ===================== -->
+
+
+  <!-- ===================== PAGE 7 : TIME PICKER ===================== -->
+  <div class="page" id="p7" data-page="7">
+    <div class="card center-card">
+      <h1 class="editable" id="p7-heading">I know busy judka sooo</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p7-body">
+        when will you be available mann?
+      </p>
+      <div class="clock-face">
+        <div class="clock-display" id="clock-display">12:00 AM</div>
+        <div class="clock-sub">Selected Time</div>
+      </div>
+      <div class="time-controls">
+        <div class="time-unit">
+          <button class="time-arrow" onclick="adjustTime('hour',1)">▲</button>
+          <div class="time-val" id="t-hour">12</div>
+          <button class="time-arrow" onclick="adjustTime('hour',-1)">▼</button>
+          <div class="time-unit-label">Hour</div>
+        </div>
+        <div class="time-colon">:</div>
+        <div class="time-unit">
+          <button class="time-arrow" onclick="adjustTime('minute',1)">▲</button>
+          <div class="time-val" id="t-minute">00</div>
+          <button class="time-arrow" onclick="adjustTime('minute',-1)">▼</button>
+          <div class="time-unit-label">Min</div>
+        </div>
+        <div class="time-unit" style="margin-left:.4rem">
+          <button class="time-arrow" onclick="toggleAmPm()">▲</button>
+          <div class="time-val" id="t-ampm">AM</div>
+          <button class="time-arrow" onclick="toggleAmPm()">▼</button>
+          <div class="time-unit-label">AM/PM</div>
+        </div>
+      </div>
+      <div class="native-row">
+        <span class="editable native-label" id="p7-input-label">Or type directly:</span>
+        <input type="time" id="native-time" class="native-input" onchange="syncTimeFromNative(this.value)" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="proceedFromP7()">Proceed</button>
+        <button class="btn btn-green"  onclick="backFromP7()">Back</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 7 ===================== -->
+
+
+  <!-- ===================== PAGE 8 : DATE PICKER ===================== -->
+  <div class="page" id="p8" data-page="8">
+    <div class="card center-card">
+      <h1 class="editable" id="p8-heading">What date would you be available?</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p8-body">
+        butang langka diri ah if dili ka available today, but if available ra, type ang gihapon hehe
+      </p>
+      <div class="date-wrap">
+        <input type="date" id="date-input" class="native-input date-input" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="proceedFromP8()">Proceed</button>
+        <button class="btn btn-green"  onclick="goTo(7)">Back</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 8 ===================== -->
+
+
+  <!-- ===================== PAGE 9 : SUMMARY ===================== -->
+  <div class="page" id="p9" data-page="9">
+    <div class="card center-card">
+      <h1 class="editable" id="p9-heading">Is this correct?</h1>
+      <div class="divider"></div>
+      <div class="summary-card">
+        <div class="summary-row">
+          <div class="summary-img-wrap">
+            <img id="summary-img" src="" alt="Your choice" />
+          </div>
+          <div class="summary-details">
+            <div class="summary-item">
+              <span class="summary-key">Choice</span>
+              <span class="summary-val" id="sum-choice">—</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-key">Time</span>
+              <span class="summary-val" id="sum-time">—</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-key">Date</span>
+              <span class="summary-val" id="sum-date">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="goTo(10)">Yes</button>
+        <button class="btn btn-green"  onclick="backFromP9()">Back</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 9 ===================== -->
+
+
+  <!-- ===================== PAGE 10 : FINAL ===================== -->
+  <div class="page" id="p10" data-page="10">
+    <div class="card center-card">
+      <div class="star-ring"><span class="star-inner">💜</span></div>
+      <h1 class="editable final-heading" id="p10-heading">THANKYOUSOMUCHH!!</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="p10-body">
+        You have made this moment completely unforgettable. From the bottom of my heart truly, thank you.
+      </p>
+      <p class="editable try-again-label" id="p10-try-label">Do you want to try again?</p>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="restartAll()">Yes</button>
+        <button class="btn btn-green"  onclick="exitSystem()">No</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== END PAGE 10 ===================== -->
+
+
+  <!-- ===================== EXIT SCREEN ===================== -->
+  <div class="page" id="p-exit" data-page="exit">
+    <div class="card center-card">
+      <h1 class="editable" id="exit-heading">Until next time.</h1>
+      <div class="divider"></div>
+      <p class="editable body-text" id="exit-body">
+        This window may now be closed. Goodbye.
+      </p>
+    </div>
+  </div>
+  <!-- ===================== END EXIT SCREEN ===================== -->
+
+</div><!-- /#app -->
+
+
+<!-- EXIT CONFIRM MODAL -->
+<div id="exit-modal" class="modal-overlay">
+  <div class="modal-box">
+    <p class="editable modal-text" id="exit-modal-text">Are you sure you want to leave?</p>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-purple" onclick="confirmExit()">Yes, leave</button>
+      <button class="btn btn-green"  onclick="closeExitModal()">Stay</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ADMIN LOG PANEL -->
+<div id="admin-log-panel" class="admin-panel">
+  <div class="admin-panel-header">
+    <span>✦ Admin Review Log</span>
+    <button class="admin-close-btn" onclick="toggleAdminPanel()">✕</button>
+  </div>
+  <div class="admin-log-body">
+    <div class="log-item">
+      <span class="log-key">Selected Option</span>
+      <span class="log-val" id="log-choice">—</span>
+    </div>
+    <div class="log-item">
+      <span class="log-key">Selected Time</span>
+      <span class="log-val" id="log-time">—</span>
+    </div>
+    <div class="log-item">
+      <span class="log-key">Selected Date</span>
+      <span class="log-val" id="log-date">—</span>
+    </div>
+    <div class="log-item">
+      <span class="log-key">Current Page</span>
+      <span class="log-val" id="log-page">1</span>
+    </div>
+  </div>
+  <button class="btn btn-green" style="width:100%;margin-top:.8rem;font-size:.75rem" onclick="clearLog()">Clear Log</button>
+</div>
+
+
+<!-- ADMIN CHROME -->
+<div id="admin-badge">✦ Admin Mode</div>
+<span id="admin-trigger" ondblclick="toggleAdminMode()" title="Double-click to toggle admin mode">◆</span>
+<div id="admin-hint">Press E  ·  or double-click ◆  to toggle Admin Mode</div>
+<button id="admin-log-btn" onclick="toggleAdminPanel()">📋 Log</button>
+
+<script src="script.js"></script>
+</body>
+</html>
